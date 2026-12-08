@@ -1,0 +1,27 @@
+program x
+{
+    declare a,b, e, g;
+    
+    function f(in x, inout y){
+        declare c, d;
+        
+        a:=10;
+        print(a);
+        c:=a*3;
+        print(c);
+        x:=100;
+        print(x);
+        y:=98765;
+        print(y);
+        return(c+80);
+    }
+    e := 990;
+    print(e);
+    g:=12;
+    print(g);
+    b:=f(in e, inout g);
+    print(b);
+    print(e);
+    print(g);
+        
+}.

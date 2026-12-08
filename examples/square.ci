@@ -1,0 +1,6 @@
+program square {
+    declare n;
+    input(n);
+    n := n * n;
+    print(n)
+}.
