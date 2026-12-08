@@ -152,3 +152,25 @@ textarea { display: block; resize: vertical; color: #dce2ed; white-space: pre; }
 @media (prefers-reduced-motion: reduce) {
   select, button { transition: none; }
 }
+
+.source-link { color: var(--ink-accent); text-underline-offset: .22em; }
+.source-link:hover { color: #e7e8eb; }
+
+.implementation {
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+  scroll-margin-top: 1.5rem;
+}
+
+.implementation h2 { font-size: clamp(1.45rem, 3vw, 2rem); }
+.implementation p { max-width: 70ch; }
+.implementation details {
+  margin: .65rem 0;
+  padding: .85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  background: #292b30;
+}
+
+.implementation summary { cursor: pointer; font-weight: 650; }
+.implementation summary::marker { color: var(--accent); }
+.implementation pre { height: auto; max-height: 23rem; }

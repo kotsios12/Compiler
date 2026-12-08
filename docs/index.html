@@ -13,7 +13,8 @@
 <header class="intro">
 <h1>C-imple <span>Compiler</span></h1>
 <p>I built a compiler in Python for C-imple, a C-inspired language with support for integer arithmetic, conditions, loops, and functions with pass-by-value and pass-by-reference arguments.</p>
-<p>The compiler reads and checks the source, then breaks each expression and control-flow statement into numbered intermediate instructions called quadruples. It uses a symbol table to track scope and memory offsets, emits RISC-V assembly, and can translate programs without function calls into C.</p>
+<p>The editor takes C-imple programs. The compiler itself is written in Python and generates intermediate instructions, a symbol table, RISC-V assembly, and C for programs without function calls.</p>
+<a class="source-link" href="#implementation">See how the compiler works</a>
 </header>
 <section class="playground" aria-label="Compiler playground">
 <div class="toolbar">
@@ -44,7 +45,7 @@
 <div class="controls" role="group" aria-label="Output format">
 <button type="button" data-format="int" aria-pressed="true">Intermediate</button>
 <button type="button" data-format="symb" aria-pressed="false">Symbol table</button>
-<button type="button" data-format="asm" aria-pressed="false">RISC-V</button>
+<button type="button" data-format="asm" aria-pressed="false">RISC-V Assembly</button>
 <button type="button" data-format="c" aria-pressed="false">C</button>
 </div>
 <p id="note" aria-live="polite"></p>
@@ -53,6 +54,48 @@
 </article>
 </div>
 <p class="playground-note">Python runs in your browser. The playground displays generated code without executing it.</p>
+</section>
+<section class="implementation" id="implementation" aria-labelledby="implementation-heading">
+<h2 id="implementation-heading">Inside the Python compiler</h2>
+<p>C-imple is a C-inspired language with its own syntax, including <code>declare</code> and <code>:=</code>. Python is the language I used to implement the compiler that understands that syntax.</p>
+<details open>
+<summary>Read and check the program</summary>
+<p>The lexer turns text into tokens. The parser below expects the program keyword, reads the program name, opens its scope, parses the block, and checks for the final period.</p>
+<pre tabindex="0" aria-label="Python example"><code>def program():
+    global programName
+    if token == &#x27;programtk&#x27;:
+        lex()
+        if token == &#x27;idtk&#x27;:
+            programName = word
+            addScope(programName)
+            lex()
+            block(programName)
+            if token != &#x27;.tk&#x27;:
+                print(str(line) + &quot;: Error: every program ends with fullstop&quot;)
+                exit(0)
+        else:
+            print(str(line) + &quot;: Error: program has no name&quot;)
+            exit(0)
+    else:
+        print(str(line) + &quot;: Error: every program starts with program&quot;)
+        exit(0)</code></pre>
+</details>
+<details>
+<summary>Generate intermediate instructions</summary>
+<p>Each quadruple stores an instruction number, an operation, and three fields. For example, a multiplication uses two input operands and a temporary variable for the result.</p>
+<pre tabindex="0" aria-label="Python example"><code>def genquad(op, x, y, z):
+    global Quad_list
+    newQuad = [nextquad(), op, x, y, z]
+    Quad_list = Quad_list + [newQuad]</code></pre>
+</details>
+<details>
+<summary>Fill in branch targets</summary>
+<p>When parsing a loop or conditional, the compiler may emit a jump before it knows the destination. Backpatching fills in that destination once the target instruction exists.</p>
+<pre tabindex="0" aria-label="Python example"><code>def backpatch(l1, labelZ):
+    for label in l1:
+        Quad_list[label][4] = labelZ</code></pre>
+</details>
+<p><a class="source-link" href="compiler.py">Read the full Python source</a></p>
 </section>
 </main>
 </body>
