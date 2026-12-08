@@ -1,12 +1,12 @@
 :root {
   color-scheme: dark;
   font-family: system-ui, sans-serif;
-  background: #181716;
-  color: #faf3e9;
-  --muted: #c9beb0;
-  --border: #4b4037;
-  --amber: #ffc989;
-  --sand: #f0ceaa;
+  background: #171719;
+  color: #f6f6f7;
+  --muted: #c2c2c6;
+  --border: #444448;
+  --silver: #ededf0;
+  --mist: #cdced2;
 }
 
 * { box-sizing: border-box; }
@@ -14,8 +14,8 @@ body {
   margin: 0;
   min-height: 100vh;
   background:
-    radial-gradient(ellipse at 86% 0%, #473224 0%, transparent 42rem),
-    radial-gradient(ellipse at 3% 55%, #352b24 0%, transparent 38rem);
+    radial-gradient(ellipse at 86% 0%, #343437 0%, transparent 42rem),
+    radial-gradient(ellipse at 3% 55%, #28282b 0%, transparent 38rem);
 }
 
 main {
@@ -26,7 +26,7 @@ main {
 
 .intro { margin-bottom: clamp(2rem, 5vw, 3.5rem); }
 .project-type {
-  color: var(--amber);
+  color: var(--silver);
   font-size: .82rem;
   font-weight: 650;
   letter-spacing: .12em;
@@ -40,17 +40,17 @@ h1 {
   letter-spacing: -.075em;
 }
 
-h1 span { color: var(--sand); }
+h1 span { color: var(--mist); }
 h2 { margin: 0; font-size: 1.08rem; }
 p { color: var(--muted); line-height: 1.62; }
 .intro p { max-width: 65ch; margin: .8rem 0; }
 
 .playground {
   padding: clamp(.85rem, 2.5vw, 1.5rem);
-  background: #221e1bee;
+  background: #222224ee;
   border: 1px solid var(--border);
   border-radius: 1.4rem;
-  box-shadow: 0 1.5rem 5rem #120e0b75;
+  box-shadow: 0 1.5rem 5rem #10101275;
 }
 
 .toolbar, label, .controls {
@@ -69,7 +69,7 @@ select, button {
   padding: .5rem .85rem;
   border: 1px solid var(--border);
   border-radius: .65rem;
-  background: #302821;
+  background: #2d2d30;
   transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
 }
 
@@ -77,33 +77,33 @@ select {
   appearance: none;
   padding-right: 2.15rem;
   background:
-    linear-gradient(45deg, transparent 50%, var(--sand) 50%) right 1rem center / .35rem .35rem no-repeat,
-    linear-gradient(135deg, var(--sand) 50%, transparent 50%) right .65rem center / .35rem .35rem no-repeat,
-    #302821;
+    linear-gradient(45deg, transparent 50%, var(--mist) 50%) right 1rem center / .35rem .35rem no-repeat,
+    linear-gradient(135deg, var(--mist) 50%, transparent 50%) right .65rem center / .35rem .35rem no-repeat,
+    #2d2d30;
 }
 
 button { cursor: pointer; }
-button:not(:disabled):hover { background-color: #3e3025; border-color: #a77a55; }
+button:not(:disabled):hover { background-color: #39393d; border-color: #85858c; }
 button[aria-pressed=true],
 button[aria-pressed=true]:hover {
-  color: var(--sand);
-  background: #453023;
-  border-color: #a47349;
+  color: var(--mist);
+  background: #3c3c41;
+  border-color: #76767d;
 }
 
-:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--silver); outline-offset: 3px; }
 
 #compile {
   min-width: 7rem;
-  color: #2a190f;
-  background: var(--amber);
-  border-color: var(--amber);
+  color: #19191b;
+  background: var(--silver);
+  border-color: var(--silver);
   font-weight: 750;
 }
 
 #compile:not(:disabled):hover {
-  background: #ffdbab;
-  box-shadow: 0 0 1.25rem #ffc98940;
+  background: #ffffff;
+  box-shadow: 0 0 1.25rem #ededf040;
 }
 
 #compile:disabled { opacity: .65; cursor: wait; }
@@ -128,7 +128,7 @@ article {
   padding: clamp(.75rem, 2vw, 1.15rem);
   border: 1px solid var(--border);
   border-radius: 1rem;
-  background: #2a231e;
+  background: #28282b;
 }
 
 .panel-header h2 { margin-bottom: .65rem; }
@@ -140,15 +140,15 @@ pre, textarea {
   margin: 0;
   padding: 1rem;
   overflow: auto;
-  border: 1px solid #4d4036;
+  border: 1px solid #414146;
   border-radius: .65rem;
-  background: #1b1715;
-  color: var(--amber);
+  background: #1b1b1d;
+  color: var(--silver);
   font: .9rem/1.7 ui-monospace, SFMono-Regular, Consolas, monospace;
   tab-size: 4;
 }
 
-textarea { display: block; resize: vertical; color: #f7e8d7; white-space: pre; }
+textarea { display: block; resize: vertical; color: #e9e9ec; white-space: pre; }
 .playground-note { margin: 1rem 0 0; font-size: .9rem; }
 
 @media (max-width: 760px) {
