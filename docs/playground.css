@@ -1,12 +1,12 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   font-family: system-ui, sans-serif;
-  background: #171719;
-  color: #f6f6f7;
-  --muted: #c2c2c6;
-  --border: #444448;
-  --silver: #ededf0;
-  --mist: #cdced2;
+  background: #f7f5f2;
+  color: #242220;
+  --muted: #5d5753;
+  --border: #ded8d2;
+  --berry: #9d343d;
+  --ink-accent: #8b303a;
 }
 
 * { box-sizing: border-box; }
@@ -14,8 +14,8 @@ body {
   margin: 0;
   min-height: 100vh;
   background:
-    radial-gradient(ellipse at 86% 0%, #343437 0%, transparent 42rem),
-    radial-gradient(ellipse at 3% 55%, #28282b 0%, transparent 38rem);
+    radial-gradient(ellipse at 86% 0%, #f0dadb 0%, transparent 42rem),
+    radial-gradient(ellipse at 3% 55%, #faf7f4 0%, transparent 38rem);
 }
 
 main {
@@ -25,14 +25,6 @@ main {
 }
 
 .intro { margin-bottom: clamp(2rem, 5vw, 3.5rem); }
-.project-type {
-  color: var(--silver);
-  font-size: .82rem;
-  font-weight: 650;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-
 h1 {
   margin: .25em 0;
   font-size: clamp(2.7rem, 8vw, 6.25rem);
@@ -40,17 +32,17 @@ h1 {
   letter-spacing: -.075em;
 }
 
-h1 span { color: var(--mist); }
+h1 span { color: var(--ink-accent); }
 h2 { margin: 0; font-size: 1.08rem; }
 p { color: var(--muted); line-height: 1.62; }
 .intro p { max-width: 65ch; margin: .8rem 0; }
 
 .playground {
   padding: clamp(.85rem, 2.5vw, 1.5rem);
-  background: #222224ee;
+  background: #ffffffec;
   border: 1px solid var(--border);
   border-radius: 1.4rem;
-  box-shadow: 0 1.5rem 5rem #10101275;
+  box-shadow: 0 1.5rem 5rem #49313017;
 }
 
 .toolbar, label, .controls {
@@ -69,7 +61,7 @@ select, button {
   padding: .5rem .85rem;
   border: 1px solid var(--border);
   border-radius: .65rem;
-  background: #2d2d30;
+  background: #f7f3f1;
   transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
 }
 
@@ -77,33 +69,33 @@ select {
   appearance: none;
   padding-right: 2.15rem;
   background:
-    linear-gradient(45deg, transparent 50%, var(--mist) 50%) right 1rem center / .35rem .35rem no-repeat,
-    linear-gradient(135deg, var(--mist) 50%, transparent 50%) right .65rem center / .35rem .35rem no-repeat,
-    #2d2d30;
+    linear-gradient(45deg, transparent 50%, var(--ink-accent) 50%) right 1rem center / .35rem .35rem no-repeat,
+    linear-gradient(135deg, var(--ink-accent) 50%, transparent 50%) right .65rem center / .35rem .35rem no-repeat,
+    #f7f3f1;
 }
 
 button { cursor: pointer; }
-button:not(:disabled):hover { background-color: #39393d; border-color: #85858c; }
+button:not(:disabled):hover { background-color: #f0e5e3; border-color: #b69b97; }
 button[aria-pressed=true],
 button[aria-pressed=true]:hover {
-  color: var(--mist);
-  background: #3c3c41;
-  border-color: #76767d;
+  color: var(--ink-accent);
+  background: #fae8e8;
+  border-color: #c47f84;
 }
 
-:focus-visible { outline: 2px solid var(--silver); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--berry); outline-offset: 3px; }
 
 #compile {
   min-width: 7rem;
-  color: #19191b;
-  background: var(--silver);
-  border-color: var(--silver);
+  color: #ffffff;
+  background: var(--berry);
+  border-color: var(--berry);
   font-weight: 750;
 }
 
 #compile:not(:disabled):hover {
-  background: #ffffff;
-  box-shadow: 0 0 1.25rem #ededf040;
+  background: #852a33;
+  box-shadow: 0 0 1.25rem #9d343d30;
 }
 
 #compile:disabled { opacity: .65; cursor: wait; }
@@ -128,7 +120,7 @@ article {
   padding: clamp(.75rem, 2vw, 1.15rem);
   border: 1px solid var(--border);
   border-radius: 1rem;
-  background: #28282b;
+  background: #fffdfa;
 }
 
 .panel-header h2 { margin-bottom: .65rem; }
@@ -140,15 +132,15 @@ pre, textarea {
   margin: 0;
   padding: 1rem;
   overflow: auto;
-  border: 1px solid #414146;
+  border: 1px solid #e2d9d4;
   border-radius: .65rem;
-  background: #1b1b1d;
-  color: var(--silver);
+  background: #f5f1ee;
+  color: var(--berry);
   font: .9rem/1.7 ui-monospace, SFMono-Regular, Consolas, monospace;
   tab-size: 4;
 }
 
-textarea { display: block; resize: vertical; color: #e9e9ec; white-space: pre; }
+textarea { display: block; resize: vertical; color: #312b29; white-space: pre; }
 .playground-note { margin: 1rem 0 0; font-size: .9rem; }
 
 @media (max-width: 760px) {
