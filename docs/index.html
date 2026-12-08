@@ -4,38 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>C-imple Compiler | Konstantinos Charalambous</title>
-<style>
-:root { color-scheme: dark; font-family: system-ui, sans-serif; background:#080d10; color:#f0f7f6; }
-* { box-sizing:border-box; }
-body { margin:0; }
-main { width:min(1100px, calc(100% - 2rem)); margin:clamp(2rem,7vw,6rem) auto; }
-a { color:#81e7cd; }
-h1 { font-size:clamp(2.6rem,7vw,5.4rem); line-height:1; letter-spacing:-.06em; margin:1.6rem 0 1rem; }
-h2 { font-size:1rem; margin:.1rem 0 1rem; }
-p { color:#adc0c0; line-height:1.6; max-width:67ch; }
-label { display:inline-flex; align-items:center; gap:.75rem; margin:1rem 0; }
-select, button { font:inherit; border:1px solid #375151; border-radius:.35rem; padding:.55rem .7rem; color:inherit; background:#111e21; }
-button { cursor:pointer; }
-button[aria-pressed=true] { border-color:#81e7cd; color:#81e7cd; }
-.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
-article { background:#10191d; border:1px solid #2b3c40; border-radius:.65rem; padding:1rem; min-width:0; }
-.controls { display:flex; flex-wrap:wrap; gap:.35rem; }
-pre, textarea { width:100%; margin:1rem 0 0; padding:1rem; background:#090f12; border-radius:.35rem; color:#aff4de; overflow:auto; height:23rem; font: .9rem/1.6 ui-monospace, monospace; }
-textarea { display:block; resize:vertical; border:1px solid #375151; }
-#compile { background:#81e7cd; color:#0a201b; font-weight:700; }
-#compile:disabled { opacity:.65; cursor:wait; }
-#status { min-height:1.6em; white-space:pre-wrap; }
-#note { min-height:3.3em; margin-bottom:0; font-size:.9rem; }
-@media(max-width:740px) { .grid { grid-template-columns:1fr; } textarea { height:18rem; } pre { height:auto; max-height:23rem; } }
-</style>
+<link rel="stylesheet" href="playground.css">
 <script defer src="data.js"></script>
 <script defer src="demo.js"></script>
 </head>
 <body>
 <main>
-<h1>C-imple Compiler</h1>
-<p>I built a compiler in Python for C-imple, a C-inspired language from my university compilers course. It supports integer arithmetic, conditions, loops, and functions with pass-by-value and pass-by-reference arguments.</p>
+<header class="intro">
+<p class="project-type">University compilers project</p>
+<h1>C-imple <span>Compiler</span></h1>
+<p>I built a compiler in Python for C-imple, a C-inspired language with support for integer arithmetic, conditions, loops, and functions with pass-by-value and pass-by-reference arguments.</p>
 <p>The compiler reads and checks the source, then breaks each expression and control-flow statement into numbered intermediate instructions called quadruples. It uses a symbol table to track scope and memory offsets, emits RISC-V assembly, and can translate programs without function calls into C.</p>
+</header>
+<section class="playground" aria-label="Compiler playground">
+<div class="toolbar">
 <label for="example">Example
 <select id="example">
 <option value="fibonacci">Fibonacci sequence</option>
@@ -47,14 +29,18 @@ textarea { display:block; resize:vertical; border:1px solid #375151; }
 </select>
 </label>
 <button type="button" id="compile">Compile</button>
+</div>
 <p id="status" role="status">Edit the source and select Compile to see your own results.</p>
 <div class="grid">
 <article>
+<div class="panel-header">
 <h2 id="source-heading">C-imple source</h2>
 <p id="summary"></p>
+</div>
 <textarea id="source" aria-labelledby="source-heading" spellcheck="false" maxlength="20000"></textarea>
 </article>
 <article>
+<div class="panel-header">
 <h2>Compiler output</h2>
 <div class="controls" role="group" aria-label="Output format">
 <button type="button" data-format="int" aria-pressed="true">Intermediate</button>
@@ -63,10 +49,12 @@ textarea { display:block; resize:vertical; border:1px solid #375151; }
 <button type="button" data-format="c" aria-pressed="false">C</button>
 </div>
 <p id="note" aria-live="polite"></p>
+</div>
 <pre tabindex="0" aria-label="Compiler output"><code id="output"></code></pre>
 </article>
 </div>
-<p>The Python compiler runs in your browser. The playground displays generated code without executing it.</p>
+<p class="playground-note">Python runs in your browser. The playground displays generated code without executing it.</p>
+</section>
 </main>
 </body>
 </html>
