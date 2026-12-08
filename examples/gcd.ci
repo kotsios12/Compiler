@@ -1,0 +1,11 @@
+program gcd {
+    declare a, b, remainder;
+    input(a);
+    input(b);
+    while (b <> 0) {
+        remainder := a - (a / b) * b;
+        a := b;
+        b := remainder
+    };
+    print(a)
+}.

@@ -1,5 +1,5 @@
-"""Adapt the command-line compiler to the browser's virtual filesystem."""
 
+from ast import literal_eval
 from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
@@ -35,4 +35,7 @@ def compile_source(source):
             suffix: path.with_suffix("." + suffix).read_text(encoding="utf-8").strip()
             for suffix in ("int", "symb", "asm")
         }
+        quads = (literal_eval(line) for line in outputs["int"].splitlines())
+        if not any(quad[1] in {"call", "par", "retv"} for quad in quads):
+            outputs["c"] = path.with_suffix(".c").read_text(encoding="utf-8").strip()
         return json.dumps({"outputs": outputs})

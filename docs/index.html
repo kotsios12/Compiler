@@ -34,9 +34,13 @@ textarea { display:block; resize:vertical; border:1px solid #375151; }
 <body>
 <main>
 <h1>C-imple Compiler</h1>
-<p>I wrote a Python compiler for C-imple, a small teaching language. It turns source code into intermediate instructions, tracks variables and scopes, and emits assembly for a RISC-V processor.</p>
+<p>I built a compiler in Python for C-imple, a C-inspired language from my university compilers course. It supports integer arithmetic, conditions, loops, and functions with pass-by-value and pass-by-reference arguments.</p>
+<p>The compiler reads and checks the source, then breaks each expression and control-flow statement into numbered intermediate instructions called quadruples. It uses a symbol table to track scope and memory offsets, emits RISC-V assembly, and can translate programs without function calls into C.</p>
 <label for="example">Example
 <select id="example">
+<option value="fibonacci">Fibonacci sequence</option>
+<option value="recursive-fibonacci">Fibonacci with recursion</option>
+<option value="gcd">Greatest common divisor</option>
 <option value="square">Square a number</option>
 <option value="countdown">Count down in a loop</option>
 <option value="parameters">Pass arguments to a function</option>
@@ -56,12 +60,13 @@ textarea { display:block; resize:vertical; border:1px solid #375151; }
 <button type="button" data-format="int" aria-pressed="true">Intermediate</button>
 <button type="button" data-format="symb" aria-pressed="false">Symbol table</button>
 <button type="button" data-format="asm" aria-pressed="false">RISC-V</button>
+<button type="button" data-format="c" aria-pressed="false">C</button>
 </div>
 <p id="note" aria-live="polite"></p>
 <pre tabindex="0" aria-label="Compiler output"><code id="output"></code></pre>
 </article>
 </div>
-<p>The Python compiler runs in your browser. The output shows what it generates for RISC-V, without executing the program.</p>
+<p>The Python compiler runs in your browser. The playground displays generated code without executing it.</p>
 </main>
 </body>
 </html>
